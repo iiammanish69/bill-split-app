@@ -9,7 +9,8 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [36])
+// This resource lookup only needs API 34 and avoids native ICU loading on newer test SDKs.
+@Config(sdk = [34])
 class ExampleRobolectricTest {
 
   @Test
