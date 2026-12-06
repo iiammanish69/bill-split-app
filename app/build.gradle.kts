@@ -10,6 +10,7 @@ plugins {
 
 android {
   namespace = "com.example"
+  buildToolsVersion = "36.1.0"
   compileSdk { version = release(36) { minorApiLevel = 1 } }
 
   defaultConfig {
@@ -32,11 +33,10 @@ android {
       keyAlias = "upload"
       keyPassword = System.getenv("KEY_PASSWORD")
     }
-    create("debugConfig") {
-      storeFile = file("${rootDir}/debug.keystore")
-      storePassword = "android"
-      keyAlias = "androiddebugkey"
-      keyPassword = "android"
+    // Use Android's standard debug key unless AI Studio supplied a project key.
+    val projectDebugKeystore = rootProject.file("debug.keystore")
+    if (projectDebugKeystore.isFile) {
+      getByName("debug").storeFile = projectDebugKeystore
     }
   }
 
@@ -48,11 +48,6 @@ android {
       // Do not remove or modify this signingConfig assignment. It is necessary for Android apps in
       // AI Studio.
       signingConfig = signingConfigs.getByName("release")
-    }
-    debug {
-      // Do not remove or modify this signingConfig assignment. It is necessary for Android apps in
-      // AI Studio.
-      signingConfig = signingConfigs.getByName("debugConfig")
     }
   }
   compileOptions {

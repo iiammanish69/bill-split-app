@@ -97,9 +97,8 @@ import com.example.ui.screens.SettlementUpiDialog
 import com.example.ui.theme.SplitUpColors
 import com.example.ui.theme.SplitUpTheme
 import com.example.viewmodel.SplitUpViewModel
-import com.google.firebase.Firebase
+import com.google.firebase.FirebaseApp
 import com.google.firebase.auth.FirebaseAuth
-import com.google.firebase.auth.auth
 
 enum class SplitUpTab(
     val route: String,
@@ -142,28 +141,33 @@ private fun SplitUpRoot() {
     val scope = rememberCoroutineScope()
     val credentialManager = remember(context) { CredentialManager.create(context) }
 
-    var currentUser by remember { mutableStateOf(Firebase.auth.currentUser) }
-    var authChecked by remember { mutableStateOf(Firebase.auth.currentUser != null) }
+    val auth = remember(context) {
+        FirebaseApp.getApps(context)
+            .firstOrNull { it.name == FirebaseApp.DEFAULT_APP_NAME }
+            ?.let { FirebaseAuth.getInstance(it) }
+    }
+    var currentUser by remember(auth) { mutableStateOf(auth?.currentUser) }
+    var authChecked by remember(auth) { mutableStateOf(auth == null || auth.currentUser != null) }
     var exploreLocalDemo by remember { mutableStateOf(false) }
 
-    DisposableEffect(Unit) {
+    DisposableEffect(auth) {
         val listener = FirebaseAuth.AuthStateListener { auth ->
             currentUser = auth.currentUser
             if (auth.currentUser != null) {
                 exploreLocalDemo = false
             }
         }
-        Firebase.auth.addAuthStateListener(listener)
-        onDispose { Firebase.auth.removeAuthStateListener(listener) }
+        auth?.addAuthStateListener(listener)
+        onDispose { auth?.removeAuthStateListener(listener) }
     }
 
-    LaunchedEffect(Unit) {
-        if (currentUser == null) {
+    LaunchedEffect(auth) {
+        if (auth != null && currentUser == null) {
             AuthManager.attemptAutoSignIn(
                 context = context,
                 credentialManager = credentialManager,
                 onAuthSuccess = {
-                    currentUser = Firebase.auth.currentUser
+                    currentUser = auth?.currentUser
                     authChecked = true
                 },
                 onUnauthenticated = {
@@ -241,7 +245,7 @@ private fun SplitUpRoot() {
             SplitUpTheme {
                 OnboardingAuthScreen(
                     onAuthSuccess = {
-                        currentUser = Firebase.auth.currentUser
+                        currentUser = auth?.currentUser
                         exploreLocalDemo = false
                     },
                     onExploreDemo = {

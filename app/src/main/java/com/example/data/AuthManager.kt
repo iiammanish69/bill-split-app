@@ -8,12 +8,12 @@ import androidx.credentials.CredentialManager
 import androidx.credentials.CustomCredential
 import androidx.credentials.GetCredentialRequest
 import androidx.credentials.exceptions.GetCredentialCancellationException
-import com.example.R
 import com.google.android.libraries.identity.googleid.GetGoogleIdOption
 import com.google.android.libraries.identity.googleid.GetSignInWithGoogleOption
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential.Companion.TYPE_GOOGLE_ID_TOKEN_CREDENTIAL
 import com.google.firebase.Firebase
+import com.google.firebase.FirebaseApp
 import com.google.firebase.auth.GoogleAuthProvider
 import com.google.firebase.auth.auth
 import kotlinx.coroutines.CoroutineScope
@@ -23,6 +23,11 @@ import kotlinx.coroutines.tasks.await
 import kotlinx.coroutines.withContext
 
 object AuthManager {
+
+    private fun googleWebClientId(context: Context): String? {
+        val id = context.resources.getIdentifier("default_web_client_id", "string", context.packageName)
+        return if (id == 0) null else context.getString(id).takeIf { it.isNotBlank() }
+    }
 
     /**
      * Silent auto-sign-in on startup with exactly ONE credential option (GetGoogleIdOption).
@@ -38,9 +43,8 @@ object AuthManager {
             onAuthSuccess()
             return
         }
-        val clientId = try {
-            context.getString(R.string.default_web_client_id)
-        } catch (_: Exception) {
+        val clientId = googleWebClientId(context)
+        if (clientId == null) {
             onUnauthenticated()
             return
         }
@@ -80,10 +84,13 @@ object AuthManager {
         scope: CoroutineScope,
         onAuthCancelled: () -> Unit = {}
     ) {
-        val clientId = try {
-            context.getString(R.string.default_web_client_id)
-        } catch (_: Exception) {
-            onAuthError("Google Sign-In configuration missing: default_web_client_id not found.")
+        if (FirebaseApp.getApps(context).none { it.name == FirebaseApp.DEFAULT_APP_NAME }) {
+            onAuthError("Google Sign-In requires a Firebase configuration. You can still explore the demo.")
+            return
+        }
+        val clientId = googleWebClientId(context)
+        if (clientId == null) {
+            onAuthError("Google Sign-In requires a Firebase web OAuth client ID.")
             return
         }
         val activity = context as? Activity
