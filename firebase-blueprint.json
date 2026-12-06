@@ -1,0 +1,132 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User financial preferences, currency, UPI ID, monthly budget, and privacy settings.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID matching document ID." },
+        "displayName": { "type": "string", "description": "User display name." },
+        "preferredCurrency": { "type": "string", "enum": ["INR", "USD", "EUR", "GBP", "JPY", "AED"] },
+        "upiId": { "type": "string", "description": "Optional UPI VPA for receiving settlements." },
+        "monthlyBudgetMinor": { "type": "integer", "description": "Monthly personal spending budget in minor currency units." },
+        "privacyEnabled": { "type": "boolean", "description": "Masks monetary amounts on screen." },
+        "darkThemeMode": { "type": "string", "enum": ["SYSTEM", "LIGHT", "DARK"] },
+        "aiConsentGranted": { "type": "boolean", "description": "Explicit opt-in for AI Financial Assistant." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp written with FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp written with FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "displayName", "preferredCurrency", "monthlyBudgetMinor", "privacyEnabled", "darkThemeMode", "aiConsentGranted", "createdAt", "updatedAt"]
+    },
+    "ExpenseGroup": {
+      "title": "ExpenseGroup",
+      "description": "Expense-sharing group supporting Trip, Roommate, Couple, Hostel, Friends, Family, Event, Office, and Custom modes.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "groupType": { "type": "string", "enum": ["TRIP", "ROOMMATE", "COUPLE", "HOSTEL", "FRIENDS", "FAMILY", "EVENT", "OFFICE", "CUSTOM"] },
+        "currency": { "type": "string", "enum": ["INR", "USD", "EUR", "GBP", "JPY", "AED"] },
+        "memberNames": { "type": "array", "description": "Bounded list of member names (max 30) including guest members." },
+        "simplifyDebts": { "type": "boolean" },
+        "budgetMinor": { "type": "integer" },
+        "destination": { "type": "string" },
+        "tripStartLabel": { "type": "string" },
+        "tripEndLabel": { "type": "string" },
+        "archived": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "groupType", "currency", "memberNames", "simplifyDebts", "budgetMinor", "archived", "createdAt", "updatedAt"]
+    },
+    "ExpenseRecord": {
+      "title": "ExpenseRecord",
+      "description": "Shared or personal expense stored in exact integer minor currency units.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "groupId": { "type": "string" },
+        "groupName": { "type": "string" },
+        "title": { "type": "string" },
+        "category": { "type": "string", "enum": ["FOOD", "TRAVEL", "STAY", "RENT", "UTILITIES", "GROCERIES", "ENTERTAINMENT", "SHOPPING", "SUBSCRIPTION", "DATE", "GIFT", "HEALTH", "OTHER"] },
+        "amountMinor": { "type": "integer" },
+        "currency": { "type": "string", "enum": ["INR", "USD", "EUR", "GBP", "JPY", "AED"] },
+        "exchangeRateMillis": { "type": "integer" },
+        "exchangeRateSource": { "type": "string", "enum": ["BASE", "MANUAL", "ESTIMATED"] },
+        "splitMethod": { "type": "string", "enum": ["EQUAL", "EXACT", "PERCENTAGE", "SHARES", "ITEMIZED", "PERSONAL"] },
+        "payersMap": { "type": "object" },
+        "sharesMap": { "type": "object" },
+        "notes": { "type": "string" },
+        "locationLabel": { "type": "string" },
+        "merchantName": { "type": "string" },
+        "recurrence": { "type": "string", "enum": ["NONE", "WEEKLY", "MONTHLY", "YEARLY"] },
+        "approvalStatus": { "type": "string", "enum": ["APPROVED", "PENDING", "DISPUTED"] },
+        "disputeNote": { "type": "string" },
+        "tags": { "type": "array" },
+        "expenseEpochMillis": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "groupId", "groupName", "title", "category", "amountMinor", "currency", "exchangeRateMillis", "exchangeRateSource", "splitMethod", "payersMap", "sharesMap", "notes", "recurrence", "approvalStatus", "tags", "expenseEpochMillis", "createdAt", "updatedAt"]
+    },
+    "SettlementRecord": {
+      "title": "SettlementRecord",
+      "description": "Debt settlement record with explicit multi-stage confirmation lifecycle.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "groupId": { "type": "string" },
+        "groupName": { "type": "string" },
+        "fromMember": { "type": "string" },
+        "toMember": { "type": "string" },
+        "amountMinor": { "type": "integer" },
+        "currency": { "type": "string", "enum": ["INR", "USD", "EUR", "GBP", "JPY", "AED"] },
+        "paymentMethod": { "type": "string", "enum": ["UPI", "CASH", "BANK", "OTHER"] },
+        "upiId": { "type": "string" },
+        "status": { "type": "string", "enum": ["INITIATED", "AWAITING_CONFIRMATION", "MARKED_PAID", "CONFIRMED"] },
+        "note": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "groupId", "groupName", "fromMember", "toMember", "amountMinor", "currency", "paymentMethod", "status", "note", "createdAt", "updatedAt"]
+    },
+    "ActivityEntry": {
+      "title": "ActivityEntry",
+      "description": "Chronological financial audit and activity log entry.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "activityType": { "type": "string", "enum": ["EXPENSE_ADDED", "EXPENSE_UPDATED", "EXPENSE_DISPUTED", "EXPENSE_DELETED", "SETTLEMENT_INITIATED", "SETTLEMENT_CONFIRMED", "GROUP_CREATED", "BUDGET_UPDATED"] },
+        "title": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "groupId": { "type": "string" },
+        "amountMinor": { "type": "integer" },
+        "currency": { "type": "string", "enum": ["INR", "USD", "EUR", "GBP", "JPY", "AED"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "activityType", "title", "subtitle", "groupId", "amountMinor", "currency", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Authenticated user profile and financial preferences."
+    },
+    "/users/{userId}/groups/{groupId}": {
+      "schema": { "$ref": "#/entities/ExpenseGroup" },
+      "description": "User's expense-sharing groups."
+    },
+    "/users/{userId}/expenses/{expenseId}": {
+      "schema": { "$ref": "#/entities/ExpenseRecord" },
+      "description": "User's shared and personal expenses in exact minor units."
+    },
+    "/users/{userId}/settlements/{settlementId}": {
+      "schema": { "$ref": "#/entities/SettlementRecord" },
+      "description": "Settlement records and UPI/manual confirmation workflow."
+    },
+    "/users/{userId}/activities/{activityId}": {
+      "schema": { "$ref": "#/entities/ActivityEntry" },
+      "description": "Chronological audit timeline of financial events."
+    }
+  }
+}

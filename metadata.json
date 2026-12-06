@@ -1,0 +1,6 @@
+{
+  "name": "SplitUp",
+  "description": "Split expenses, not friendships. Minimalist expense sharing, smart debt simplification, personal finance tracking, UPI settlements, and AI receipt scanning.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

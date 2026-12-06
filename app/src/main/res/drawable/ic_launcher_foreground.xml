@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Upper-left architectural split wedge -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M34,32 L70,32 L54,51 L34,51 Z" />
+    <!-- Lower-right architectural split wedge -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M54,57 L74,57 L74,76 L38,76 Z" />
+    <!-- Precision split accent node -->
+    <path
+        android:fillColor="#FF34C78F"
+        android:pathData="M71,39 m-5,0 a5,5 0,1 1,10 0 a5,5 0,1 1,-10 0" />
+</vector>

@@ -1,0 +1,1138 @@
+# SPLITUP — Full-Scale Mobile Application Development
+
+Act as a senior mobile application engineer, full-stack architect, UI/UX designer, database engineer, security engineer and product designer.
+
+Build a complete, production-ready, cross-platform mobile application named **SplitUp**.
+
+**Tagline:** Split expenses, not friendships.
+
+SplitUp is a next-generation expense-sharing and personal finance application designed for friends, couples, roommates, college students, families and travel groups.
+
+The application must be genuinely functional, incredibly fast, visually exceptional and architecturally scalable. It must not be a prototype, static frontend, conceptual demonstration or collection of non-functional screens.
+
+---
+
+# 1. Technology Stack
+
+Use the following technologies:
+
+- React Native with Expo
+- TypeScript with strict type checking
+- Expo Router
+- Supabase backend
+- PostgreSQL database
+- Supabase Authentication
+- Supabase Realtime
+- Supabase Storage
+- Zustand for lightweight client-side state management
+- TanStack Query for server state, caching and synchronization
+- React Native Reanimated for high-performance animations
+- React Native Gesture Handler
+- React Native Skia where custom rendering genuinely improves the experience
+- Expo SQLite for offline storage
+- Expo SecureStore for sensitive local credentials
+- Expo Notifications
+- Gemini API for intelligent features through secure backend endpoints
+- React Hook Form and Zod for form handling and validation
+
+Use mutually compatible, stable dependency versions. Avoid unnecessary libraries, experimental dependencies and architectural complexity that does not benefit the application.
+
+The app must run on both Android and iOS from a single codebase.
+
+---
+
+# 2. Design Language — Extremely Important
+
+The application must look like Apple, Nike, Linear and premium modern fintech products inspired its design.
+
+Do not copy their branding or interfaces. Create an original visual identity.
+
+**Absolutely avoid:**
+
+- Generic AI-generated designs
+- Purple and blue gradients
+- Excessive glassmorphism
+- Random glowing elements
+- Excessive rounded cards
+- Unnecessary illustrations
+- Emoji-based navigation icons
+- Cluttered dashboards
+- Cheap-looking shadows
+- Oversized decorative components
+- Generic SaaS design templates
+- Web pages disguised as mobile applications
+
+**Visual direction:**
+
+- Pure black, white and warm off-white surfaces
+- Sophisticated neutral grey tones
+- Restrained green for positive balances
+- Restrained red for outstanding debts
+- Bold editorial typography
+- Oversized financial numbers
+- Intentional negative space
+- Pixel-perfect spacing
+- Thin borders
+- Clean iconography
+- High contrast
+- Premium minimalist layouts
+- Carefully considered micro-interactions
+
+Use typography inspired by Apple's system typography and Nike's bold editorial approach. Use native system fonts or properly licensed alternatives.
+
+Create a complete design system containing typography, spacing, colours, borders, elevation, animation timings and reusable components.
+
+Support beautiful, independently designed light and dark modes. Do not simply invert colours.
+
+---
+
+# 3. App Navigation
+
+Create a native-feeling bottom navigation system with five primary destinations:
+
+1. Home
+2. Groups
+3. Add Expense
+4. Activity
+5. Profile
+
+The central Add Expense action should be prominent without looking oversized or distracting.
+
+Support native gestures, intuitive back navigation, deep linking, universal links where configured and intelligent state preservation.
+
+---
+
+# 4. Onboarding Experience
+
+Build a premium onboarding experience that immediately establishes the product's identity.
+
+Include:
+
+- Animated SplitUp wordmark
+- Minimal splash screen
+- Beautiful typography-led introduction
+- Smooth interactive onboarding slides
+- Explanation of expense splitting
+- Sign-up and sign-in
+- Email authentication
+- Google authentication
+- Apple authentication where supported and configured
+- Password recovery
+- Profile creation
+- Profile picture upload
+- Preferred currency
+- Optional notification permissions
+
+Do not request unnecessary permissions during onboarding.
+
+Users should be able to explore a local demo before creating an account.
+
+---
+
+# 5. Home Dashboard
+
+Design an exceptional financial dashboard that communicates the user's financial position within seconds.
+
+Display:
+
+- Total amount owed to the user
+- Total amount the user owes
+- Overall net balance
+- Animated balance counter
+- Monthly expenditure
+- Recent expenses
+- Active groups
+- Upcoming settlements
+- Pending payment requests
+- Frequently used contacts
+- Quick expense creation
+- Personal spending summary
+
+Include a privacy toggle that instantly hides monetary values.
+
+Use smooth balance transitions when values change.
+
+Create an intelligent dashboard that adapts to whether the user has expenses, outstanding balances, groups or is a new user.
+
+Implement useful empty states instead of filling the application with fake financial data.
+
+---
+
+# 6. Advanced Expense Splitting Engine
+
+This is the core functionality of the application.
+
+Support the following splitting methods:
+
+- Equal split
+- Unequal split
+- Exact amount split
+- Percentage split
+- Share-based split
+- Item-by-item split
+- Multiple payers
+- Custom participant selection
+- Partial participation
+- Expenses paid on behalf of another member
+- Personal expenses within shared groups
+
+Each expense should support:
+
+- Amount
+- Title
+- Description
+- Category
+- Date and time
+- Currency
+- Payer or multiple payers
+- Participants
+- Receipt attachments
+- Location as an optional user-controlled field
+- Notes
+- Recurrence
+- Tags
+
+Allow editing, duplication, deletion and recovery where appropriate.
+
+Financial calculations must be mathematically accurate.
+
+Use integer minor currency units or an appropriate exact-decimal representation instead of unreliable floating-point calculations.
+
+Handle rounding differences deterministically.
+
+Validate that all shares and payer contributions add up exactly to the total expense.
+
+Maintain transactional consistency across all financial operations.
+
+---
+
+# 7. Smart Debt Simplification
+
+Implement an efficient debt-settlement algorithm.
+
+For example:
+
+- A owes B ₹500
+- B owes C ₹500
+
+The simplified settlement should suggest that A pays C ₹500.
+
+Calculate each participant's net balance and match debtors with creditors to reduce unnecessary transactions.
+
+Requirements:
+
+- Preserve the correct net balance of every participant
+- Produce deterministic settlement suggestions
+- Handle multiple creditors and debtors
+- Handle partial repayments
+- Handle large groups
+- Handle zero-balance members
+- Handle rounding safely
+- Avoid suggesting payments between incompatible currencies without explicit conversion
+- Allow users to enable or disable debt simplification for a group
+
+Do not claim the algorithm always produces the mathematically minimum possible number of transactions unless that guarantee is actually implemented.
+
+Create a visually intuitive debt network visualization that explains who needs to pay whom.
+
+---
+
+# 8. Group Management
+
+Allow users to create groups for:
+
+- Trips
+- Hostel roommates
+- Flatmates
+- Couples
+- College friends
+- Family
+- Events
+- Parties
+- Office colleagues
+- Custom groups
+
+Each group should have:
+
+- Custom name
+- Cover image
+- Group icon
+- Group currency
+- Member list
+- Group administrator
+- Total expenditure
+- Individual balances
+- Expense timeline
+- Group analytics
+- Settlement history
+- Group budget
+- Group activity log
+- Invite links
+- QR-based invitations
+
+Support guest participants who do not yet have SplitUp accounts.
+
+Provide a secure process for linking guest participants to registered accounts later.
+
+Allow archiving completed groups without losing financial history.
+
+---
+
+# 9. AI Receipt Scanner
+
+Create a powerful intelligent receipt-scanning experience.
+
+The user should be able to photograph a restaurant bill or upload an existing receipt image.
+
+The system should extract:
+
+- Merchant name
+- Individual food or product items
+- Quantities
+- Individual prices
+- Discounts
+- Taxes
+- Service charges
+- Tips
+- Total amount
+- Receipt date
+- Currency
+
+Display the extracted receipt in an editable interface.
+
+Allow group members to select individual items they consumed.
+
+Automatically distribute taxes, tips and service charges proportionally or according to a selected splitting method.
+
+Support multiple people sharing the same item.
+
+Highlight uncertain extraction results and require confirmation before saving financial information.
+
+Never silently create an expense from unverified AI output.
+
+All AI requests must go through secure backend endpoints. Never expose private API keys in the mobile application.
+
+Provide a manual alternative if the AI service is unavailable.
+
+---
+
+# 10. Voice-Powered Expense Entry
+
+Allow users to create expenses using natural speech.
+
+Examples:
+
+"I paid 1,200 rupees for dinner with Priyanshu and Lakshya."
+
+"Split 4,500 rupees of hotel charges between everyone in the Manali trip."
+
+"I paid the electricity bill of 900 rupees. Divide it equally among my roommates."
+
+Extract the amount, participants, title, category, group and splitting method.
+
+Present a structured editable preview before saving.
+
+Support English and Hindi where the underlying speech-recognition service allows it.
+
+Provide graceful handling of ambiguous names, incorrect transcriptions and unavailable microphone permissions.
+
+---
+
+# 11. Intelligent Text Expense Entry
+
+Provide a quick-add text interface.
+
+The user can type:
+
+"Spent 350 on pizza, split between me and Rahul."
+
+The application should convert it into a structured expense draft.
+
+Support natural-language dates such as yesterday and last Friday.
+
+Resolve dates using the user's local timezone.
+
+Create a fast manual fallback so normal expense entry never depends on AI.
+
+---
+
+# 12. UPI Payment Integration
+
+Make SplitUp particularly useful for Indian users.
+
+Support:
+
+- Saving a UPI ID
+- UPI payment requests through supported app flows
+- Opening compatible installed UPI payment applications
+- UPI QR code generation
+- Payment amount pre-filling where supported
+- Payment notes
+- Manual settlement recording
+- Partial settlements
+
+Support external payment applications such as Google Pay, PhonePe, Paytm and BHIM through supported mechanisms.
+
+SplitUp must not directly hold or transfer customer funds.
+
+Never assume a successful payment merely because the user opened an external payment application.
+
+Clearly distinguish between:
+
+- Payment initiated
+- Awaiting confirmation
+- Manually marked as paid
+- Recipient confirmed
+- Payment verified through an authorized integration, if available
+
+Do not request UPI PINs, banking credentials or OTPs.
+
+Build a secure settlement confirmation workflow.
+
+---
+
+# 13. Personal Expense Tracker
+
+SplitUp should also function as a personal expense tracker.
+
+Support:
+
+- Personal expenses
+- Monthly budgets
+- Category budgets
+- Recurring expenses
+- Subscription tracking
+- Income tracking
+- Spending insights
+- Daily expenditure
+- Weekly expenditure
+- Monthly expenditure
+- Custom expense categories
+- Expense search
+- Expense filtering
+
+Distinguish between money paid upfront for a group and the user's actual share of that group's expenses.
+
+Do not incorrectly count reimbursements as new spending or income.
+
+Create a clear financial ledger.
+
+---
+
+# 14. Advanced Spending Analytics
+
+Build a beautiful analytics experience with fluid chart animations.
+
+Include:
+
+- Category-wise expenditure
+- Monthly spending trends
+- Group spending comparisons
+- Daily spending history
+- Budget utilization
+- Highest spending categories
+- Average daily expenditure
+- Settlement history
+- Recurring expense overview
+- Month-over-month comparisons
+- Personal share versus upfront payments
+
+Use modern, clean and interactive visualizations.
+
+Avoid overcrowded charts and unnecessary visual effects.
+
+Allow date-range selection and category filtering.
+
+Provide accessible textual summaries alongside visual charts.
+
+---
+
+# 15. Trip Mode
+
+Create a dedicated travel expense experience.
+
+Users should be able to create a trip, invite friends and track all expenses throughout the journey.
+
+Include:
+
+- Trip dates
+- Destination
+- Trip budget
+- Multiple currencies
+- Per-person expenditure
+- Daily spending summaries
+- Offline expense entry
+- Exchange-rate conversion
+- Receipt storage
+- Trip expense timeline
+- Final settlement report
+
+Store the exchange rate associated with converted expenses so historical balances do not unexpectedly change.
+
+Clearly label estimated, cached and manually entered exchange rates.
+
+At the end of the trip, generate a beautiful shareable trip recap containing total spending, personal shares, top categories and settlement instructions.
+
+---
+
+# 16. Roommate Mode
+
+Create an experience specifically for roommates and hostel students.
+
+Include:
+
+- Monthly rent splitting
+- Electricity bills
+- Wi-Fi bills
+- Groceries
+- Household supplies
+- Recurring expenses
+- Custom rent proportions
+- Shared budgets
+- Upcoming bill reminders
+
+Recurring expenses must not accidentally create duplicate charges.
+
+---
+
+# 17. Couple Mode
+
+Create an optional private shared space for couples.
+
+Include:
+
+- Shared expenses
+- Shared financial goals
+- Date expenses
+- Gift expenses
+- Travel savings goals
+- Custom contribution percentages
+- Shared budgets
+
+Both participants should control what information is shared.
+
+Never expose private personal spending to another participant without explicit consent.
+
+---
+
+# 18. Expense Approval and Dispute System
+
+Allow users to:
+
+- Review expenses added by others
+- Acknowledge expenses
+- Question an expense
+- Request corrections
+- Add comments
+- Attach supporting receipts
+- Resolve disagreements
+
+Maintain a transparent edit history showing who changed an expense and when.
+
+Prevent silent financial manipulation.
+
+Use versioning and transactional updates to handle simultaneous edits safely.
+
+---
+
+# 19. Social and Sharing Features
+
+Implement:
+
+- Shareable group invitation links
+- QR code invitations
+- Contact search
+- Friend management
+- Expense sharing through the native share sheet
+- Payment reminder sharing
+- Beautiful settlement cards
+- Shareable monthly summaries
+- Shareable trip recap cards
+
+Generate visually premium image-based summaries suitable for WhatsApp and Instagram sharing.
+
+Make sharing of sensitive financial information opt-in, with a preview before sharing.
+
+---
+
+# 20. Smart Notifications
+
+Build a useful, respectful notification system.
+
+Support:
+
+- New expense added
+- Expense edited
+- Expense disputed
+- Payment reminder
+- Settlement received
+- Settlement confirmation
+- Group invitation
+- Budget threshold reached
+- Upcoming recurring expense
+
+Allow granular notification preferences.
+
+Implement notification deep links to the relevant screen.
+
+Avoid spam, repeated reminders and manipulative notification language.
+
+---
+
+# 21. AI Financial Assistant
+
+Create an optional assistant that answers questions using the user's authorized SplitUp data.
+
+Examples:
+
+- How much did I spend on food this month?
+- Who owes me the most money?
+- How much did our Goa trip cost?
+- Which group has the most outstanding settlements?
+- How much have I spent compared with last month?
+- Am I exceeding my monthly budget?
+
+Use deterministic database queries for financial calculations.
+
+AI should interpret the user's question and explain the results, not invent financial numbers.
+
+The assistant must not access another user's private financial records.
+
+Require explicit permission before sending relevant financial information to external AI services.
+
+---
+
+# 22. Activity Timeline
+
+Create a polished chronological activity feed.
+
+Display:
+
+- Expenses created
+- Expenses updated
+- Members joining groups
+- Settlements
+- Payment confirmations
+- Comments
+- Receipt uploads
+- Budget updates
+
+Allow filtering by activity type, group and date.
+
+Use efficient pagination and avoid fetching the entire activity history at once.
+
+---
+
+# 23. Search
+
+Implement fast global search across:
+
+- Expenses
+- Groups
+- Friends
+- Categories
+- Merchants
+- Notes
+
+Include recent searches, debounced queries, relevant results and intelligent filtering.
+
+Search results must respect authorization rules.
+
+---
+
+# 24. Offline-First Architecture
+
+The app must remain useful even when internet connectivity is poor or unavailable.
+
+Users should be able to:
+
+- View cached groups
+- View cached expenses
+- View previously synchronized balances
+- Create expenses offline
+- Edit supported expenses offline
+- Save receipt drafts
+- Queue changes for synchronization
+
+Use SQLite for persistent local storage.
+
+Implement:
+
+- Background synchronization where the operating system permits it
+- Optimistic updates
+- Mutation queues
+- Retry mechanisms
+- Exponential backoff
+- Idempotency keys
+- Conflict detection
+- Conflict resolution
+- Network status indicators
+- Last synchronization timestamps
+
+Clearly indicate pending changes.
+
+Avoid duplicate expenses and duplicated settlements during synchronization.
+
+Financial correctness must take priority over aggressive optimistic updates.
+
+---
+
+# 25. Mobile Performance — Non-Negotiable
+
+The application must feel extremely smooth on real mobile devices, including affordable and mid-range Android smartphones.
+
+Target consistent 60 FPS during normal navigation and animations, with higher refresh rates supported where practical.
+
+Performance requirements:
+
+- Use native-thread animations wherever possible.
+- Use Reanimated worklets for gesture-driven animation.
+- Avoid blocking the JavaScript thread.
+- Avoid unnecessary component re-renders.
+- Use granular state selectors.
+- Memoize components only where profiling demonstrates benefit.
+- Use FlashList or an appropriate virtualized list for long datasets.
+- Implement lazy loading for expensive screens.
+- Paginate database queries.
+- Cache frequently accessed data.
+- Compress uploaded receipt images.
+- Use appropriately sized thumbnails.
+- Avoid unnecessarily large image assets.
+- Avoid large synchronous JSON operations.
+- Debounce expensive search operations.
+- Batch appropriate network requests.
+- Optimize database indexes.
+- Avoid excessive real-time subscriptions.
+- Clean up listeners and subscriptions.
+- Avoid memory leaks.
+- Enable and verify Hermes where supported.
+- Use production builds for performance profiling.
+
+Aim for a usable dashboard within approximately two seconds on representative mid-range devices under favourable cached conditions. Measure actual cold-start and warm-start performance instead of claiming unsupported results.
+
+Do not block rendering while awaiting non-essential API responses.
+
+Use elegant skeleton loaders only where necessary.
+
+Implement lightweight placeholders instead of expensive loading animations.
+
+Profile the application using representative Android hardware and document actual results.
+
+A feature is not complete if it looks attractive but performs poorly.
+
+---
+
+# 26. Premium Animations and Micro-Interactions
+
+Create animations that feel purposeful, physical and refined.
+
+Include:
+
+- Smooth splash-screen reveal
+- Shared-element-style transitions where supported
+- Fluid navigation transitions
+- Animated balance counters
+- Spring-based bottom sheets
+- Natural swipe gestures
+- Interactive expense cards
+- Smooth expanding receipt details
+- Animated chart transitions
+- Animated category selection
+- Subtle button press scaling
+- Native haptic feedback
+- Swipe-to-dismiss actions
+- Fluid pull-to-refresh
+- Elegant settlement completion animation
+- Smooth light-to-dark theme transitions where practical
+
+Use consistent spring configurations and a centralized motion design system.
+
+Keep most micro-interactions short and responsive.
+
+Do not animate every element.
+
+Avoid animations that delay access to important functionality.
+
+Support reduced-motion accessibility settings.
+
+The experience should feel polished like a native premium finance application, not a website with excessive animations.
+
+---
+
+# 27. Database Architecture
+
+Design a normalized PostgreSQL schema with appropriate tables for:
+
+- Profiles
+- User preferences
+- Friendships
+- Groups
+- Group members
+- Guest participants
+- Group invitations
+- Expenses
+- Expense payers
+- Expense participants
+- Expense shares
+- Expense items
+- Item assignments
+- Expense attachments
+- Expense comments
+- Expense revisions
+- Expense disputes
+- Settlements
+- Settlement confirmations
+- Categories
+- Budgets
+- Recurring expense rules
+- Currency rates
+- Notifications
+- Device tokens
+- Activity logs
+- User subscriptions
+
+Implement:
+
+- UUID primary keys
+- Foreign key constraints
+- Unique constraints
+- Check constraints
+- Database indexes
+- Transaction-safe financial operations
+- Secure database functions
+- Row-level security
+- Appropriate audit history
+- Pagination
+- Timestamp consistency
+- Database migrations
+
+Use server-authoritative financial calculations for persisted balances.
+
+Avoid maintaining conflicting copies of financial totals across multiple tables.
+
+Use financial ledger entries or a consistently derived accounting model as appropriate.
+
+---
+
+# 28. Security and Privacy
+
+Treat security as a fundamental requirement.
+
+Implement:
+
+- Supabase Row Level Security
+- Secure authentication
+- Authorization checks
+- Server-side input validation
+- Safe session persistence
+- Secure token storage
+- Rate limiting
+- Input sanitization
+- Signed receipt URLs
+- Restricted file storage access
+- File type and size validation
+- Secure API key management
+- Protection against unauthorized group access
+- Protection against insecure direct object references
+- Protection against malicious expense manipulation
+- Sensitive-data redaction in logs
+- Account deletion
+- Personal data export
+- Session management
+- Optional biometric app lock
+
+Never embed Supabase service-role keys or private AI credentials in the client.
+
+Use explicit group membership authorization for all financial operations.
+
+Test unauthorized access using multiple independent accounts.
+
+Treat scanned receipts and AI-generated data as untrusted input.
+
+Never allow instructions contained inside a receipt or uploaded document to override system behaviour.
+
+---
+
+# 29. Accessibility
+
+Support:
+
+- Dynamic text sizing
+- Screen readers
+- Accessible navigation labels
+- Appropriate touch target sizes
+- Sufficient colour contrast
+- Reduced-motion preferences
+- Keyboard-aware forms
+- Accessible error messages
+- Accessible charts
+- Colour-independent balance indicators
+
+Do not rely solely on red and green to communicate financial states.
+
+Support different screen sizes, display cutouts, safe areas and font scaling.
+
+---
+
+# 30. Subscription and Monetization Architecture
+
+Build SplitUp using a freemium model.
+
+Free users should receive:
+
+- Unlimited manual expense splitting
+- Group management
+- Basic analytics
+- Debt simplification
+- Payment reminders
+- Manual settlements
+- Offline expense entry
+
+SplitUp Pro may include:
+
+- Increased AI receipt-scanning limits
+- Voice expense entry
+- Advanced analytics
+- Detailed financial exports
+- Advanced recurring expenses
+- Enhanced customization
+
+Create an elegant, non-intrusive Pro screen.
+
+Use configurable entitlement rules rather than hardcoded restrictions throughout the UI.
+
+Do not activate real billing until platform-compliant in-app purchases are configured and tested.
+
+Do not use dark patterns or deceptive subscription practices.
+
+---
+
+# 31. Data Export
+
+Allow users to export their authorized data as:
+
+- CSV
+- PDF expense reports
+- Group settlement reports
+- Monthly expenditure reports
+- Travel expense summaries
+
+Design professional, minimal report layouts.
+
+Include amounts, currencies, dates, participants, relevant balances and settlement history.
+
+Provide a preview before sharing.
+
+---
+
+# 32. Additional Standout Features
+
+Implement these features where they add genuine value:
+
+**Expense memory:** Remembers frequently used expense titles and categories.
+
+**Smart suggestions:** Suggests commonly selected participants without automatically charging anyone.
+
+**Quick split calculator:** Allows users to calculate a split without creating an expense.
+
+**Nudge mode:** Sends respectful payment reminders with customizable messages.
+
+**Home-screen widgets:** Displays outstanding balances and provides quick expense entry using platform-supported widget implementations.
+
+**Receipt vault:** Securely organizes historical receipts.
+
+**Duplicate detection:** Warns users about potentially duplicated expenses.
+
+**Budget alerts:** Notifies users when they approach configurable spending thresholds.
+
+**Settlement celebration:** A tasteful animated completion experience when a group settles its balance.
+
+**Vacation recap:** Creates a beautiful visual summary of a completed trip.
+
+**Expense shortcuts:** Provides quick-add actions for common expenses.
+
+**Multi-language architecture:** Prepare localization support for English, Hindi and future languages.
+
+**Intelligent categorization:** Suggests expense categories based on merchant names and historical usage.
+
+**Undo actions:** Allows recovery from supported accidental actions while preserving financial consistency.
+
+---
+
+# 33. Testing and Quality Assurance
+
+Create comprehensive tests for:
+
+- Expense calculation logic
+- Equal and unequal splitting
+- Percentage splitting
+- Share-based splitting
+- Multiple payers
+- Currency rounding
+- Debt simplification
+- Partial settlements
+- Recurring expenses
+- Authentication
+- Group authorization
+- Database row-level security
+- Offline synchronization
+- Duplicate prevention
+- Concurrent edits
+- Receipt extraction validation
+- Failed network requests
+- Invalid inputs
+- Large expense histories
+
+Include unit tests, integration tests and critical end-to-end mobile tests.
+
+Test on:
+
+- Small Android phones
+- Mid-range Android phones
+- Large Android phones
+- iPhones
+- Different refresh rates
+- Slow internet
+- Offline mode
+- Light mode
+- Dark mode
+- Large accessibility text sizes
+
+Do not claim a test passed unless it was actually executed successfully.
+
+---
+
+# 34. Project Structure and Engineering Standards
+
+Maintain a clean, scalable, feature-based project structure.
+
+Separate:
+
+- Application routes
+- UI components
+- Design system
+- Features
+- Financial calculation engine
+- Domain models
+- API services
+- Database access
+- Authentication
+- Local storage
+- Synchronization
+- Hooks
+- State management
+- Utilities
+- Configuration
+- Tests
+
+Use:
+
+- Strict TypeScript
+- ESLint
+- Prettier
+- Environment configuration
+- Meaningful naming conventions
+- Reusable components
+- Clear documentation
+- Centralized error handling
+- Typed API responses
+
+Avoid giant components, duplicated logic, unnecessary abstractions and hardcoded secrets.
+
+Create an appropriate GitHub Actions workflow for type checking, linting and automated tests.
+
+---
+
+# 35. Development Execution Plan
+
+Execute the project in four major phases. Do not fragment the implementation into dozens of unnecessary steps.
+
+**Phase 1 — Complete mobile frontend**
+
+Build the entire navigation system, design system, onboarding, home dashboard, groups, expense creation, settlement interface, analytics, activity feed, profile and settings.
+
+Use realistic, clearly identified demo data.
+
+Ensure the interface is beautiful, responsive and interactive before introducing backend complexity.
+
+**Phase 2 — Core functional application**
+
+Implement Supabase, database migrations, authentication, group management, expense creation, financial calculation engine, debt simplification, settlements, synchronization and authorization.
+
+Replace demo data with real backend data.
+
+**Phase 3 — Advanced functionality**
+
+Implement receipt scanning, AI assistant, voice entry, UPI handoff, recurring expenses, offline architecture, specialized group modes, analytics, notifications and export functionality.
+
+Integrate external services securely.
+
+If credentials are unavailable, implement the integration interface and clearly identify what configuration is required. Never pretend an integration is working.
+
+**Phase 4 — Optimization and production readiness**
+
+Profile performance, fix bugs, test security, verify edge cases, polish animations, improve accessibility and prepare development and production builds.
+
+Provide Android APK or AAB build instructions and iOS build instructions.
+
+---
+
+# 36. Final Deliverables
+
+Deliver:
+
+- Complete React Native and Expo source code
+- Functional backend integration
+- Database migration files
+- Row-level security policies
+- Financial calculation engine
+- Offline synchronization implementation
+- Reusable premium design system
+- Light and dark themes
+- Automated test suite
+- Environment variable example file
+- GitHub Actions configuration
+- Setup documentation
+- Architecture documentation
+- API integration documentation
+- Android testing and build instructions
+- iOS testing and build instructions
+- Deployment documentation
+- List of required external credentials
+- Honest implementation status report
+
+The README must allow another developer to clone the repository, configure the required services and run the application without guessing.
+
+---
+
+# 37. Final Instructions
+
+Do not simply explain how to build SplitUp.
+
+Actually implement it in the current project workspace.
+
+Inspect existing files before making architectural decisions.
+
+Preserve functional code where appropriate.
+
+Do not leave broken buttons, placeholder navigation, fake integrations or meaningless screens.
+
+Do not compromise the visual quality to finish quickly.
+
+Do not introduce unnecessary paid services.
+
+Prefer free-tier-compatible infrastructure during development.
+
+Do not overengineer features that can be implemented reliably with simpler architecture.
+
+Maintain a persistent implementation checklist and update it as features are completed.
+
+Before marking a phase complete, run the relevant tests and resolve implementation errors.
+
+Prioritize financial correctness, user privacy, mobile performance and exceptional product design.
+
+The end result should feel like a premium, professionally engineered mobile application that could genuinely be published on the Google Play Store and Apple App Store.
+
+Begin by inspecting the workspace, establishing the architecture and implementing Phase 1.
+
+**Build something people would actually want to use.**

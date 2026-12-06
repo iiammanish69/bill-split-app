@@ -1,0 +1,229 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Primitive Helpers ---
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidCurrency(code) {
+      return code is string && code in ['INR', 'USD', 'EUR', 'GBP', 'JPY', 'AED'];
+    }
+
+    function isValidTimestamp(ts) {
+      return ts is timestamp && ts <= request.time;
+    }
+
+    function isOptionalString(data, field, maxLen) {
+      return !(field in data) || data[field] == null || (data[field] is string && data[field].size() <= maxLen);
+    }
+
+    // --- Entity Validation Helpers ---
+    function isValidUserProfile(data, userId) {
+      return data.userId == userId &&
+             data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 80 &&
+             isValidCurrency(data.preferredCurrency) &&
+             isOptionalString(data, 'upiId', 80) &&
+             data.monthlyBudgetMinor is int && data.monthlyBudgetMinor >= 0 && data.monthlyBudgetMinor <= 100000000000 &&
+             data.privacyEnabled is bool &&
+             data.darkThemeMode is string && data.darkThemeMode in ['SYSTEM', 'LIGHT', 'DARK'] &&
+             data.aiConsentGranted is bool &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidExpenseGroup(data, userId) {
+      return data.userId == userId &&
+             data.name is string && data.name.size() >= 1 && data.name.size() <= 80 &&
+             data.groupType is string && data.groupType in ['TRIP', 'ROOMMATE', 'COUPLE', 'HOSTEL', 'FRIENDS', 'FAMILY', 'EVENT', 'OFFICE', 'CUSTOM'] &&
+             isValidCurrency(data.currency) &&
+             data.memberNames is list && data.memberNames.size() >= 1 && data.memberNames.size() <= 30 &&
+             data.memberNames[0] is string && data.memberNames[0].size() >= 1 && data.memberNames[0].size() <= 80 &&
+             data.simplifyDebts is bool &&
+             data.budgetMinor is int && data.budgetMinor >= 0 && data.budgetMinor <= 100000000000 &&
+             isOptionalString(data, 'destination', 80) &&
+             isOptionalString(data, 'tripStartLabel', 30) &&
+             isOptionalString(data, 'tripEndLabel', 30) &&
+             data.archived is bool &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidExpenseRecord(data, userId) {
+      return data.userId == userId &&
+             data.groupId is string && data.groupId.size() <= 128 &&
+             data.groupName is string && data.groupName.size() <= 80 &&
+             data.title is string && data.title.size() >= 1 && data.title.size() <= 120 &&
+             data.category is string && data.category in ['FOOD', 'TRAVEL', 'STAY', 'RENT', 'UTILITIES', 'GROCERIES', 'ENTERTAINMENT', 'SHOPPING', 'SUBSCRIPTION', 'DATE', 'GIFT', 'HEALTH', 'OTHER'] &&
+             data.amountMinor is int && data.amountMinor >= 1 && data.amountMinor <= 100000000000 &&
+             isValidCurrency(data.currency) &&
+             data.exchangeRateMillis is int && data.exchangeRateMillis >= 1 && data.exchangeRateMillis <= 100000000 &&
+             data.exchangeRateSource is string && data.exchangeRateSource in ['BASE', 'MANUAL', 'ESTIMATED'] &&
+             data.splitMethod is string && data.splitMethod in ['EQUAL', 'EXACT', 'PERCENTAGE', 'SHARES', 'ITEMIZED', 'PERSONAL'] &&
+             data.payersMap is map && data.payersMap.size() >= 1 && data.payersMap.size() <= 30 &&
+             data.sharesMap is map && data.sharesMap.size() >= 1 && data.sharesMap.size() <= 30 &&
+             data.notes is string && data.notes.size() <= 400 &&
+             isOptionalString(data, 'locationLabel', 100) &&
+             isOptionalString(data, 'merchantName', 100) &&
+             data.recurrence is string && data.recurrence in ['NONE', 'WEEKLY', 'MONTHLY', 'YEARLY'] &&
+             data.approvalStatus is string && data.approvalStatus in ['APPROVED', 'PENDING', 'DISPUTED'] &&
+             isOptionalString(data, 'disputeNote', 300) &&
+             data.tags is list && data.tags.size() <= 10 && (data.tags.size() == 0 || data.tags[0] is string) &&
+             data.expenseEpochMillis is int && data.expenseEpochMillis > 0 &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidSettlementRecord(data, userId) {
+      return data.userId == userId &&
+             data.groupId is string && data.groupId.size() <= 128 &&
+             data.groupName is string && data.groupName.size() <= 80 &&
+             data.fromMember is string && data.fromMember.size() >= 1 && data.fromMember.size() <= 80 &&
+             data.toMember is string && data.toMember.size() >= 1 && data.toMember.size() <= 80 &&
+             data.amountMinor is int && data.amountMinor >= 1 && data.amountMinor <= 100000000000 &&
+             isValidCurrency(data.currency) &&
+             data.paymentMethod is string && data.paymentMethod in ['UPI', 'CASH', 'BANK', 'OTHER'] &&
+             isOptionalString(data, 'upiId', 80) &&
+             data.status is string && data.status in ['INITIATED', 'AWAITING_CONFIRMATION', 'MARKED_PAID', 'CONFIRMED'] &&
+             data.note is string && data.note.size() <= 200 &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidActivityEntry(data, userId) {
+      return data.userId == userId &&
+             data.activityType is string && data.activityType in ['EXPENSE_ADDED', 'EXPENSE_UPDATED', 'EXPENSE_DISPUTED', 'EXPENSE_DELETED', 'SETTLEMENT_INITIATED', 'SETTLEMENT_CONFIRMED', 'GROUP_CREATED', 'BUDGET_UPDATED'] &&
+             data.title is string && data.title.size() >= 1 && data.title.size() <= 120 &&
+             data.subtitle is string && data.subtitle.size() <= 200 &&
+             data.groupId is string && data.groupId.size() <= 128 &&
+             data.amountMinor is int && data.amountMinor >= 0 && data.amountMinor <= 100000000000 &&
+             isValidCurrency(data.currency) &&
+             isValidTimestamp(data.createdAt);
+    }
+
+    // --- User Profile ---
+    match /users/{userId} {
+      allow get: if isOwner(userId) && isValidId(userId);
+      allow list: if false;
+
+      allow create: if isOwner(userId) &&
+                       isValidId(userId) &&
+                       incoming().keys().hasAll(['userId', 'displayName', 'preferredCurrency', 'monthlyBudgetMinor', 'privacyEnabled', 'darkThemeMode', 'aiConsentGranted', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['userId', 'displayName', 'preferredCurrency', 'upiId', 'monthlyBudgetMinor', 'privacyEnabled', 'darkThemeMode', 'aiConsentGranted', 'createdAt', 'updatedAt']) &&
+                       isValidUserProfile(incoming(), userId);
+
+      allow update: if isOwner(userId) &&
+                       isValidId(userId) &&
+                       isValidUserProfile(incoming(), userId) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'preferredCurrency', 'upiId', 'monthlyBudgetMinor', 'privacyEnabled', 'darkThemeMode', 'aiConsentGranted', 'updatedAt']);
+
+      allow delete: if isOwner(userId) && isValidId(userId);
+
+      // --- Groups ---
+      match /groups/{groupId} {
+        allow get: if isOwner(userId) && isValidId(groupId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(groupId) &&
+                         incoming().keys().hasAll(['userId', 'name', 'groupType', 'currency', 'memberNames', 'simplifyDebts', 'budgetMinor', 'archived', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['userId', 'name', 'groupType', 'currency', 'memberNames', 'simplifyDebts', 'budgetMinor', 'destination', 'tripStartLabel', 'tripEndLabel', 'archived', 'createdAt', 'updatedAt']) &&
+                         isValidExpenseGroup(incoming(), userId);
+
+        allow update: if isOwner(userId) &&
+                         isValidId(groupId) &&
+                         isValidExpenseGroup(incoming(), userId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['name', 'groupType', 'currency', 'memberNames', 'simplifyDebts', 'budgetMinor', 'destination', 'tripStartLabel', 'tripEndLabel', 'archived', 'updatedAt']);
+
+        allow delete: if isOwner(userId) && isValidId(groupId);
+      }
+
+      // --- Expenses ---
+      match /expenses/{expenseId} {
+        allow get: if isOwner(userId) && isValidId(expenseId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(expenseId) &&
+                         incoming().keys().hasAll(['userId', 'groupId', 'groupName', 'title', 'category', 'amountMinor', 'currency', 'exchangeRateMillis', 'exchangeRateSource', 'splitMethod', 'payersMap', 'sharesMap', 'notes', 'recurrence', 'approvalStatus', 'tags', 'expenseEpochMillis', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['userId', 'groupId', 'groupName', 'title', 'category', 'amountMinor', 'currency', 'exchangeRateMillis', 'exchangeRateSource', 'splitMethod', 'payersMap', 'sharesMap', 'notes', 'locationLabel', 'merchantName', 'recurrence', 'approvalStatus', 'disputeNote', 'tags', 'expenseEpochMillis', 'createdAt', 'updatedAt']) &&
+                         isValidExpenseRecord(incoming(), userId);
+
+        allow update: if isOwner(userId) &&
+                         isValidId(expenseId) &&
+                         isValidExpenseRecord(incoming(), userId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         (
+                           incoming().diff(existing()).affectedKeys().hasOnly(['approvalStatus', 'disputeNote', 'updatedAt']) ||
+                           incoming().diff(existing()).affectedKeys().hasOnly(['groupId', 'groupName', 'title', 'category', 'amountMinor', 'currency', 'exchangeRateMillis', 'exchangeRateSource', 'splitMethod', 'payersMap', 'sharesMap', 'notes', 'locationLabel', 'merchantName', 'recurrence', 'approvalStatus', 'disputeNote', 'tags', 'expenseEpochMillis', 'updatedAt'])
+                         );
+
+        allow delete: if isOwner(userId) && isValidId(expenseId);
+      }
+
+      // --- Settlements ---
+      match /settlements/{settlementId} {
+        allow get: if isOwner(userId) && isValidId(settlementId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(settlementId) &&
+                         incoming().keys().hasAll(['userId', 'groupId', 'groupName', 'fromMember', 'toMember', 'amountMinor', 'currency', 'paymentMethod', 'status', 'note', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['userId', 'groupId', 'groupName', 'fromMember', 'toMember', 'amountMinor', 'currency', 'paymentMethod', 'upiId', 'status', 'note', 'createdAt', 'updatedAt']) &&
+                         isValidSettlementRecord(incoming(), userId);
+
+        allow update: if isOwner(userId) &&
+                         isValidId(settlementId) &&
+                         isValidSettlementRecord(incoming(), userId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         existing().status != 'CONFIRMED' &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['status', 'note', 'updatedAt']);
+
+        allow delete: if isOwner(userId) && isValidId(settlementId);
+      }
+
+      // --- Activity Audit Log (immutable after create) ---
+      match /activities/{activityId} {
+        allow get: if isOwner(userId) && isValidId(activityId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(activityId) &&
+                         incoming().keys().hasAll(['userId', 'activityType', 'title', 'subtitle', 'groupId', 'amountMinor', 'currency', 'createdAt']) &&
+                         incoming().keys().hasOnly(['userId', 'activityType', 'title', 'subtitle', 'groupId', 'amountMinor', 'currency', 'createdAt']) &&
+                         isValidActivityEntry(incoming(), userId);
+
+        allow update: if false;
+        allow delete: if isOwner(userId) && isValidId(activityId);
+      }
+    }
+  }
+}

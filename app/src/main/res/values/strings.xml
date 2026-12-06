@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">SplitUp</string>
+    <string name="app_tagline">Split expenses, not friendships.</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_groups">Groups</string>
+    <string name="nav_add">Add</string>
+    <string name="nav_activity">Activity</string>
+    <string name="nav_profile">Profile</string>
+    <string name="auth_sign_in_google">Sign in with Google</string>
+    <string name="auth_explore_demo">Explore Local Demo</string>
+    <string name="privacy_masked_amount">••••••</string>
+</resources>
